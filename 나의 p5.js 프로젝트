@@ -1,0 +1,28 @@
+let img1;
+let img2;
+let img3;
+let current = 0;
+let imgs = [];
+
+function preload() {
+  img1 = loadImage("20242897 임승민-추상화 (1).png");
+  img2 = loadImage("my_animation.gif");
+  img3 = loadImage("다운로드 (2).png");
+}
+
+function setup() {
+  createCanvas(800, 600);
+  imgs = [img1, img2, img3];
+  frameRate(1); // 1초마다 다음 이미지
+}
+
+function draw() {
+  background(0);
+  imageMode(CENTER);
+  image(imgs[current], width / 2, height / 2);
+
+  current++;
+  if (current >= imgs.length) {
+    current = 0;
+  }
+}
